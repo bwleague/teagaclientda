@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "com.teaga.client.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["MouseHandlerMixin", "GameRendererMixin", "LightTextureMixin", "EntityMixin", "CameraMixin", "ClientLevelDataMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
