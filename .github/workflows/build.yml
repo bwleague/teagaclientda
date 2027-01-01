@@ -1,1 +1,43 @@
+name: Build Teaga Client
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compilar núcleo Rust (.dll)
+        run: |
+          cargo build --release
+          mkdir -p src/main/resources/natives/windows
+          cp target/release/*.dll src/main/resources/natives/windows/
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Dar permissão ao Gradle
+        run: chmod +x gradlew
+        shell: bash
+
+      - name: Compilar Mod Fabric (.jar)
+        run: ./gradlew build
+
+      - name: Disponibilizar .jar para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Teaga-Client-1.21.11
+          path: build/libs/*.jar
 
