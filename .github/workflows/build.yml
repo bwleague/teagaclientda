@@ -31,12 +31,13 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Dar permissão ao Gradle
-        run: chmod +x gradlew
-        shell: bash
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
 
       - name: Compilar Mod Fabric (.jar)
-        run: ./gradlew build
+        run: gradle build
 
       - name: Disponibilizar .jar para download
         uses: actions/upload-artifact@v4
