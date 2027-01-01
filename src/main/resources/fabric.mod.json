@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "teaga",
+  "version": "${version}",
+  "name": "Teaga Client",
+  "description": "Client de PvP com nucleo em Rust.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.teaga.client.TeagaClient"] },
+  "mixins": ["teaga.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
